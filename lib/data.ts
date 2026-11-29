@@ -360,6 +360,59 @@ export const publications: Publication[] = [
 ];
 export const trainedModels: TrainedModel[] = [
   {
+    "id": "koor-v3",
+    "name": "Koor v3",
+    "version": "v3",
+    "task": "Aerial building reconstruction",
+    "summary": "Built a 1,000-building aerial/geometry dataset and fine-tuned a Qwen3-VL LoRA adapter to predict triangle geometry from an aerial image and footprint mask.",
+    "caveat": "Research prototype: 0 of 10 held-out generations produced a valid mesh; raw outputs and rejection reasons are public.",
+    "description": "Paired real Dutch 3DBAG LoD2.2 geometry with PDOK 2024 RGB orthophotos and aligned footprint masks. Verified all 1,000 pairs, exported reference GLB meshes and Three.js modules, and split geographically into 797 training, 94 validation, and 99 test buildings with 10 buffer exclusions. Encoded triangle targets as integer XYZ coordinates in millimetres; 782 training examples fit the audited 8,192-token multimodal limit.",
+    "training": "Fine-tuned Qwen3-VL-2B-Instruct with rank-8 LoRA on a SECE NVIDIA B200 for one epoch and 98 optimizer steps. Inputs combine an aerial image, aligned mask, and prompt; loss covers geometry JSON and the assistant end token. Replaced direct Three.js generation with a deterministic JSON-to-mesh converter, independently checked by a reference GLB round-trip. Published the step-98 PEFT adapter and dataset.",
+    "limitations": "All ten geographically held-out runs used greedy decoding and reached the 4,096-new-token cap without an end token. None passed geometry validation, so no predicted GLB or mesh accuracy score is reported. A separate diagnostic on one training building reduced teacher-forced JSON token loss from 0.566 to 0.280, but free generation still failed; an early-token correction produced zero-area and duplicate triangles. This is not a working aerial-to-building generator.",
+    "evaluationNote": "These results cover ten buildings from the 99-building geographic test split, not the entire test set. Invalid generations are not assigned fabricated mesh scores. Per-building raw generations, validation failures, and the inference summary are available in the repository.",
+    "environmentNote": "The step-98 PEFT adapter requires the pinned Qwen3-VL-2B-Instruct base model; it is not a standalone full-model checkpoint.",
+    "licensingNote": "Geometry: © 3DBAG by tudelft3d and 3DGI. Imagery: Samenwerkingsverband Beeldmateriaal via PDOK. Both sources are CC BY 4.0; see the dataset credits and the adapter/base-model terms separately.",
+    "environment": [
+      "Qwen3-VL-2B-Instruct",
+      "Rank-8 LoRA",
+      "NVIDIA B200",
+      "PEFT"
+    ],
+    "githubUrl": "https://github.com/rahulprasath-s/Koor/tree/main/v3",
+    "weightsUrl": "https://huggingface.co/Uruva/Koor-aerial-reconstruction-v3",
+    "weightsLabel": "LoRA adapter",
+    "datasetUrl": "https://huggingface.co/datasets/Uruva/Koor-v3-3DBAG-PDOK",
+    "architectureUrl": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+    "architectureLabel": "Based on Qwen3-VL-2B-Instruct",
+    "resultsUrl": "https://github.com/rahulprasath-s/Koor/tree/main/v3/results",
+    "licensingUrl": "https://huggingface.co/datasets/Uruva/Koor-v3-3DBAG-PDOK",
+    "evaluationSummary": [
+      {
+        "label": "Valid meshes",
+        "value": "0 / 10"
+      },
+      {
+        "label": "Token-limited generations",
+        "value": "10 / 10"
+      },
+      {
+        "label": "Held-out buildings evaluated",
+        "value": "10 / 99"
+      }
+    ],
+    "resourceLinks": [
+      {
+        "label": "3DBAG attribution",
+        "url": "https://docs.3dbag.nl/en/copyright/"
+      },
+      {
+        "label": "PDOK imagery terms",
+        "url": "https://www.pdok.nl/-/nu-hoge-resolutie-luchtfoto-2024-bij-pdok"
+      }
+    ],
+    "results": []
+  },
+  {
     id: "koor-v2",
     name: "Koor v2",
     version: "v2",
