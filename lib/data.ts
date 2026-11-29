@@ -66,7 +66,14 @@ export interface TrainedModel {
   environment: string[];
   githubUrl: string;
   weightsUrl: string;
+  weightsLabel?: string;
+  datasetUrl?: string;
   architectureUrl: string;
+  architectureLabel?: string;
+  environmentNote?: string;
+  licensingNote?: string;
+  evaluationSummary?: { label: string; value: string }[];
+  resourceLinks?: { label: string; url: string }[];
   resultsUrl: string;
   licensingUrl: string;
   results: {

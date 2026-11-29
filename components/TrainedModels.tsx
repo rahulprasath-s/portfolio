@@ -46,8 +46,11 @@ export default function TrainedModels() {
                     <a href={model.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm font-semibold transition-colors hover:border-brand-500/40 hover:text-brand-ink">
                       <Github aria-hidden="true" className="h-4 w-4" />{t("Code")}
                     </a>
+                    {model.datasetUrl && <a href={model.datasetUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm font-semibold transition-colors hover:border-brand-500/40 hover:text-brand-ink">
+                      <ExternalLink aria-hidden="true" className="h-4 w-4" />{t("Dataset")}
+                    </a>}
                     <a href={model.weightsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-3 text-sm font-bold text-neutral-950 transition-colors hover:bg-brand-400">
-                      <Download aria-hidden="true" className="h-4 w-4" />{t("Model weights")}
+                      <Download aria-hidden="true" className="h-4 w-4" />{t(model.weightsLabel ?? "Model weights")}
                     </a>
                   </div>
                 </div>
@@ -72,7 +75,7 @@ export default function TrainedModels() {
                       <h4 className="mb-3 text-sm font-bold text-white">{t("Training & release")}</h4>
                       <p className="text-sm leading-7 text-white/60">{t(model.training)}</p>
                       <a href={model.architectureUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">
-                        {t("Based on Point2Roof")}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                        {t(model.architectureLabel ?? "Based on Point2Roof")}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
                       </a>
                     </div>
                     <div>
@@ -80,7 +83,7 @@ export default function TrainedModels() {
                       <ul className="flex flex-wrap gap-2">
                         {model.environment.map((item) => <li key={item} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/70">{item}</li>)}
                       </ul>
-                      <p className="mt-3 text-sm leading-7 text-white/60">{t("Custom CUDA operations must be compiled before inference. See each release's documentation for verified environments.")}</p>
+                      <p className="mt-3 text-sm leading-7 text-white/60">{t(model.environmentNote ?? "Custom CUDA operations must be compiled before inference. See each release's documentation for verified environments.")}</p>
                     </div>
                   </div>
                 </div>
@@ -88,7 +91,13 @@ export default function TrainedModels() {
                 <div className="border-t border-white/10 p-6 sm:p-8">
                   <h4 className="text-lg font-bold">{t("Evaluation results")}</h4>
                   <p className="mb-5 mt-2 text-sm leading-7 text-white/60">{t(model.limitations)}</p>
-                  <div role="region" aria-label={t("Koor evaluation results")} tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500">
+                  {model.evaluationSummary && <dl className="grid gap-3 sm:grid-cols-3">
+                    {model.evaluationSummary.map((item) => <div key={item.label} className="rounded-xl border border-white/10 p-4">
+                      <dt className="text-xs leading-5 text-white/60">{t(item.label)}</dt>
+                      <dd className="mt-2 text-xl font-bold tabular-nums">{item.value}</dd>
+                    </div>)}
+                  </dl>}
+                  {model.results.length > 0 && <div role="region" aria-label={`${model.name}: ${t("Koor evaluation results")}`} tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500">
                     <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                       <caption className="sr-only">{t("Corner and edge micro-F1 on synthetic and real roof point clouds.")}</caption>
                       <thead className="border-b border-white/10 text-white/60">
@@ -108,13 +117,14 @@ export default function TrainedModels() {
                         ))}
                       </tbody>
                     </table>
-                  </div>
+                  </div>}
                   <p className="mt-5 text-xs leading-6 text-white/60">{t(model.evaluationNote)}</p>
                   <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
                     <a href={model.resultsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-brand-ink underline-offset-4 hover:underline">{t("Evaluation methodology")}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
                     <a href={model.licensingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/60 underline-offset-4 hover:underline">{t("Licensing & dataset terms")}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
+                    {model.resourceLinks?.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/60 underline-offset-4 hover:underline">{t(link.label)}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>)}
                   </div>
-                  <p className="mt-3 text-xs leading-6 text-white/60">{t("Public model availability does not imply unrestricted commercial use. Review the documented model licensing, dataset terms, and upstream Point2Roof license.")}</p>
+                  <p className="mt-3 text-xs leading-6 text-white/60">{t(model.licensingNote ?? "Public model availability does not imply unrestricted commercial use. Review the documented model licensing, dataset terms, and upstream Point2Roof license.")}</p>
                 </div>
               </details>
             </article>
